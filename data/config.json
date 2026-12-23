@@ -1,0 +1,61 @@
+{
+  "profile": {
+    "name": "Tom Saban",
+    "title": "Entrepreneur & Consultant",
+    "bio": "Welcome to my digital business card. Connect with me across all platforms or save my contact info in one tap.",
+    "phone": "+33 6 00 00 00 00",
+    "email": "contact@tomsaban.com",
+    "company": "Tom Saban",
+    "website": "https://tomsaban.com",
+    "avatar": "/uploads/default-avatar.svg",
+    "accentColor": "#00f2fe",
+    "views": 0
+  },
+  "links": [
+    {
+      "id": "link-whatsapp-1",
+      "type": "whatsapp",
+      "title": "WhatsApp Direct",
+      "subtitle": "Send me a direct message",
+      "icon": "whatsapp",
+      "url": "https://wa.me/33600000000?text=Hi%20Tom%2C%20I%20just%20scanned%20your%20NFC%20business%20card!",
+      "value": "+33 6 00 00 00 00",
+      "message": "Hi Tom, I just scanned your NFC business card!",
+      "active": true,
+      "clicks": 0
+    },
+    {
+      "id": "link-instagram-1",
+      "type": "instagram",
+      "title": "Instagram",
+      "subtitle": "@tomsaban",
+      "icon": "instagram",
+      "url": "https://instagram.com/tomsaban",
+      "value": "tomsaban",
+      "active": true,
+      "clicks": 0
+    },
+    {
+      "id": "link-facebook-1",
+      "type": "facebook",
+      "title": "Facebook Profile",
+      "subtitle": "Tom Saban",
+      "icon": "facebook",
+      "url": "https://facebook.com/tomsaban",
+      "value": "tomsaban",
+      "active": true,
+      "clicks": 0
+    },
+    {
+      "id": "link-website-1",
+      "type": "website",
+      "title": "Official Website",
+      "subtitle": "tomsaban.com",
+      "icon": "website",
+      "url": "https://tomsaban.com",
+      "value": "https://tomsaban.com",
+      "active": true,
+      "clicks": 0
+    }
+  ]
+}

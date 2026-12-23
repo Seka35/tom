@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Tom Saban | Digital Business Card</title>
+  
+  <meta name="description" content="Connect with Tom Saban via NFC or QR code. Save contact info, reach out on WhatsApp, Instagram, Facebook, and more.">
+  <meta name="keywords" content="Tom Saban, Business Card, NFC, QR Code, Entrepreneur, Contact Card">
+
+  <!-- OpenGraph Metadata -->
+  <meta property="og:title" content="Tom Saban | Digital Business Card">
+  <meta property="og:description" content="Connect with Tom Saban via NFC or QR code. Direct links to WhatsApp, Socials & Contact download.">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" type="image/svg+xml" href="/uploads/default-avatar.svg">
+  <link rel="stylesheet" href="/css/style.css?v=3.0">
+</head>
+<body>
+
+  <!-- Tech Interactive Animated Background Canvas -->
+  <canvas id="bg-tech-canvas"></canvas>
+
+  <!-- Background Glow Orbs -->
+  <div class="bg-glow-orb bg-orb-1"></div>
+  <div class="bg-glow-orb bg-orb-2"></div>
+
+  <main class="card-container">
+
+    <!-- Profile Glass Card -->
+    <section class="glass-card profile-header">
+      <div class="avatar-wrapper">
+        <img id="profile-avatar" class="avatar-img" src="/uploads/default-avatar.svg" alt="Tom Saban Profile">
+        <div class="avatar-glow-ring"></div>
+      </div>
+
+      <h1 id="profile-name" class="profile-name">Tom Saban</h1>
+      <h2 id="profile-title" class="profile-title">Entrepreneur & Consultant</h2>
+      <p id="profile-bio" class="profile-bio">
+        Welcome to my digital business card. Connect with me across all platforms or save my contact info in one tap.
+      </p>
+
+      <!-- Quick Action Buttons -->
+      <div class="action-buttons">
+        <button id="btn-save-vcard" class="btn-action btn-primary-action">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Save Contact
+        </button>
+
+        <button id="btn-share-qr" class="btn-action btn-secondary-action">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"/>
+            <rect x="14" y="3" width="7" height="7"/>
+            <rect x="14" y="14" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/>
+          </svg>
+          Share QR
+        </button>
+      </div>
+    </section>
+
+    <!-- Social & Contact Links Container -->
+    <section id="links-container" class="links-section">
+      <!-- Dynamic Links rendered by app.js -->
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <span>Digital Card Powered by NFC & QR Code</span>
+      <a href="/admin">
+        🔒 Admin Portal
+      </a>
+    </footer>
+
+  </main>
+
+  <!-- QR Code Modal -->
+  <div id="qr-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button id="modal-close" class="modal-close">&times;</button>
+      <h3 style="font-family:'Outfit',sans-serif; color:#fff; font-size:1.3rem; margin-bottom:4px;">Scan QR Code</h3>
+      <p style="font-size:0.85rem; color:var(--text-muted);">Point your phone camera to open this card</p>
+      
+      <div id="qr-container" class="qr-box">
+        <!-- SVG QR code loaded dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/app.js?v=3.0"></script>
+</body>
+</html>

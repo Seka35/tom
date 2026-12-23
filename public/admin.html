@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Admin Dashboard | Tom Saban Digital Card</title>
+  
+  <link rel="icon" type="image/svg+xml" href="/uploads/default-avatar.svg">
+  <link rel="stylesheet" href="/css/admin.css?v=3.1">
+</head>
+<body class="admin-body">
+
+  <!-- Tech Interactive Animated Background Canvas -->
+  <canvas id="bg-tech-canvas"></canvas>
+
+  <!-- Ambient Glow Effects -->
+  <div class="bg-glow-orb bg-orb-1"></div>
+  <div class="bg-glow-orb bg-orb-2"></div>
+
+  <!-- Admin Header Nav Bar -->
+  <header id="admin-nav" class="admin-nav glass-card" style="display: none;">
+    <div class="admin-title">
+      <span style="color:var(--accent-cyan);">⚡</span> Admin Dashboard
+      <span class="admin-badge">tomsaban.com</span>
+    </div>
+    <div class="nav-actions">
+      <a href="/" target="_blank" class="btn-action btn-secondary-action" style="padding: 8px 12px; font-size: 0.82rem;">
+        👁️ View Card
+      </a>
+      <button id="btn-logout" class="btn-action btn-secondary-action" style="padding: 8px 12px; font-size: 0.82rem;">
+        🚪 Logout
+      </button>
+    </div>
+  </header>
+
+  <!-- Login Section -->
+  <div id="login-section" class="login-view">
+    <div class="glass-card login-card">
+      <div class="avatar-wrapper" style="width:75px; height:75px; margin: 0 auto 16px;">
+        <img class="avatar-img" src="/uploads/default-avatar.svg" alt="Admin Icon">
+        <div class="avatar-glow-ring"></div>
+      </div>
+      <h2 style="font-family:'Outfit',sans-serif; color:#fff; margin-bottom:6px; font-size:1.4rem;">Admin Login</h2>
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:20px;">Enter administrator password to manage links and profile info.</p>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label" for="admin-password">Admin Password</label>
+          <input type="password" id="admin-password" class="form-input" placeholder="••••••••••••" required autocomplete="current-password">
+        </div>
+        <div id="login-error" style="color:#ef4444; font-size:0.85rem; margin-bottom:14px; text-align:left;"></div>
+        <button type="submit" class="btn-action btn-primary-action" style="width:100%;">
+          Sign In ➔
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dashboard Section -->
+  <div id="dashboard-section" class="admin-container" style="display: none;">
+
+    <!-- Profile Settings & QR Code -->
+    <div style="display:flex; flex-direction:column; gap:18px;">
+      
+      <!-- Profile Card Form -->
+      <div class="glass-card">
+        <h3 style="font-family:'Outfit',sans-serif; color:#fff; font-size:1.1rem; margin-bottom:14px; display:flex; align-items:center; gap:8px;">
+          👤 Profile & Contact Info
+        </h3>
+
+        <!-- Avatar Upload Box -->
+        <div style="text-align:center; margin-bottom:18px;">
+          <div class="avatar-wrapper" style="width:85px; height:85px; margin:0 auto 10px;">
+            <img id="avatar-preview" class="avatar-img" src="/uploads/default-avatar.svg" alt="Avatar Preview">
+            <div class="avatar-glow-ring"></div>
+          </div>
+          <label for="avatar-file-input" class="btn-action btn-secondary-action" style="display:inline-flex; font-size:0.8rem; padding:6px 14px; cursor:pointer;">
+            📷 Change Picture
+          </label>
+          <input type="file" id="avatar-file-input" accept="image/*" style="display:none;">
+        </div>
+
+        <!-- Compact Theme Color Modal Trigger Button -->
+        <div class="form-group">
+          <label class="form-label">Theme Accent Color</label>
+          <button type="button" id="btn-open-color-modal" class="btn-action btn-secondary-action" style="width:100%; justify-content:space-between; padding:10px 14px;">
+            <span style="display:flex; align-items:center; gap:8px;">
+              <span id="current-color-dot" style="width:18px; height:18px; border-radius:50%; background:var(--accent-cyan); display:inline-block; border:1.5px solid #fff;"></span>
+              🎨 Customize Theme Color
+            </span>
+            <span style="font-size:0.8rem; color:var(--text-muted);">Change ➔</span>
+          </button>
+          <input type="hidden" id="prof-accent-color" value="#00f2fe">
+        </div>
+
+        <form id="profile-form">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="prof-name" class="form-input" placeholder="Tom Saban" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Title / Headline</label>
+            <input type="text" id="prof-title" class="form-input" placeholder="Entrepreneur & Consultant">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Bio / Description</label>
+            <textarea id="prof-bio" class="form-textarea" placeholder="Short intro..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Phone Number (vCard Format)</label>
+            <input type="text" id="prof-phone" class="form-input" placeholder="+33 6 00 00 00 00">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Primary Email</label>
+            <input type="email" id="prof-email" class="form-input" placeholder="contact@tomsaban.com">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Company / Business</label>
+            <input type="text" id="prof-company" class="form-input" placeholder="Tom Saban">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Main Website</label>
+            <input type="url" id="prof-website" class="form-input" placeholder="https://tomsaban.com">
+          </div>
+
+          <button type="submit" class="btn-action btn-primary-action" style="width:100%; margin-top:6px;">
+            💾 Save Profile Info
+          </button>
+        </form>
+      </div>
+
+      <!-- QR Code Print Box -->
+      <div class="glass-card" style="text-align:center;">
+        <h3 style="font-family:'Outfit',sans-serif; color:#fff; font-size:1.1rem; margin-bottom:6px;">
+          📱 QR Code for NFC / Print
+        </h3>
+        <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">Scannable by all mobile devices</p>
+        
+        <div id="admin-qr-preview" class="qr-box">
+          <!-- Dynamic QR SVG -->
+        </div>
+
+        <a href="/api/qrcode" download="tomsaban_qrcode.svg" class="btn-action btn-secondary-action" style="width:100%; font-size:0.82rem; margin-top:8px;">
+          📥 Download HD QR Code (SVG)
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Links Management & Visitor Scan Analytics -->
+    <div style="display:flex; flex-direction:column; gap:18px;">
+      
+      <!-- 4 Stats Cards Grid -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div id="stat-views" class="stat-number">0</div>
+          <div class="stat-label">Total Scans</div>
+        </div>
+        <div class="stat-card">
+          <div id="stat-total-clicks" class="stat-number">0</div>
+          <div class="stat-label">Link Clicks</div>
+        </div>
+        <div class="stat-card">
+          <div id="stat-top-location" class="stat-number" style="font-size:1.1rem;">-</div>
+          <div class="stat-label">Top Location</div>
+        </div>
+        <div class="stat-card">
+          <div id="stat-top-device" class="stat-number" style="font-size:1.1rem;">-</div>
+          <div class="stat-label">Top Device / OS</div>
+        </div>
+      </div>
+
+      <!-- Links Manager Header -->
+      <div class="glass-card">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:16px;">
+          <div>
+            <h3 style="font-family:'Outfit',sans-serif; color:#fff; font-size:1.15rem;">🔗 Manage Links & Networks</h3>
+            <p style="font-size:0.78rem; color:var(--text-muted);">Add, reorder and customize your contact buttons</p>
+          </div>
+          <button id="btn-add-link" class="btn-action btn-primary-action" style="padding:9px 14px; font-size:0.85rem;">
+            ➕ Add New Link
+          </button>
+        </div>
+
+        <!-- Links List Container -->
+        <div id="admin-links-list" style="display:flex; flex-direction:column; gap:10px;">
+          <!-- Rendered dynamically by admin.js -->
+        </div>
+      </div>
+
+      <!-- Visitor Scans & Detailed Activity Feed Section -->
+      <div class="glass-card">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
+          <div>
+            <h3 style="font-family:'Outfit',sans-serif; color:#fff; font-size:1.15rem; display:flex; align-items:center; gap:8px;">
+              📊 Live Visitor Scan Feed
+            </h3>
+            <p style="font-size:0.78rem; color:var(--text-muted);">Detailed activity logs with Location, OS, IP & Language</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button id="btn-refresh-analytics" class="btn-action btn-secondary-action" style="padding:6px 12px; font-size:0.8rem;" title="Refresh Log">
+              🔄 Refresh
+            </button>
+            <button id="btn-clear-analytics" class="btn-action btn-secondary-action" style="padding:6px 12px; font-size:0.8rem; color:#ef4444;" title="Clear Logs">
+              🗑️ Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Scan Activity Feed Container -->
+        <div id="scan-activity-feed" class="scan-feed-list">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Pagination Bar (5 items per page) -->
+        <div id="scan-pagination-container" style="display:flex; align-items:center; justify-content:space-between; margin-top:14px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.08);">
+          <span id="scan-page-info" style="font-size:0.8rem; color:var(--text-muted);">
+            Page 1 of 1 (0 scans)
+          </span>
+          <div style="display:flex; gap:8px;">
+            <button id="btn-prev-page" class="btn-action btn-secondary-action" style="padding:6px 12px; font-size:0.8rem;" disabled>
+              ◀ Prev
+            </button>
+            <button id="btn-next-page" class="btn-action btn-secondary-action" style="padding:6px 12px; font-size:0.8rem;" disabled>
+              Next ▶
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Color Wheel Picker Modal -->
+  <div id="color-modal" class="modal-overlay">
+    <div class="modal-content" style="text-align:center; max-width:380px;">
+      <button id="color-modal-close" class="modal-close">&times;</button>
+      <h3 style="font-family:'Outfit',sans-serif; color:#fff; font-size:1.25rem; margin-bottom:6px;">🎨 Pick Theme Accent Color</h3>
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:16px;">Select a preset shade or pick any custom color</p>
+
+      <!-- Color Wheel Circle & Swatches -->
+      <div style="display:flex; flex-direction:column; align-items:center; gap:14px; margin-bottom:20px;">
+        <div id="color-preview-orb" style="width:74px; height:74px; border-radius:50%; background:var(--accent-cyan); border:3px solid #fff; box-shadow: 0 0 25px var(--border-glow); position:relative; display:flex; align-items:center; justify-content:center; cursor:pointer;" title="Click to open Color Wheel">
+          <input type="color" id="modal-color-picker" style="opacity:0; width:100%; height:100%; cursor:pointer; position:absolute; top:0; left:0;" value="#00f2fe">
+          <span style="font-size:1.5rem; pointer-events:none;">🖌️</span>
+        </div>
+        <span style="font-size:0.78rem; color:var(--text-muted);">Tap icon above to open custom color wheel</span>
+
+        <div class="color-swatches" id="modal-color-swatches" style="justify-content:center; max-width:280px;">
+          <button type="button" class="color-swatch active" data-color="#00f2fe" style="background:#00f2fe;" title="Cyan Electric"></button>
+          <button type="button" class="color-swatch" data-color="#ff4757" style="background:#ff4757;" title="Coral Red"></button>
+          <button type="button" class="color-swatch" data-color="#25d366" style="background:#25d366;" title="Emerald Green"></button>
+          <button type="button" class="color-swatch" data-color="#a855f7" style="background:#a855f7;" title="Neon Purple"></button>
+          <button type="button" class="color-swatch" data-color="#facc15" style="background:#facc15;" title="Luxury Gold"></button>
+          <button type="button" class="color-swatch" data-color="#f093fb" style="background:#f093fb;" title="Hot Pink"></button>
+          <button type="button" class="color-swatch" data-color="#38bdf8" style="background:#38bdf8;" title="Sky Blue"></button>
+          <button type="button" class="color-swatch" data-color="#ff6b6b" style="background:#ff6b6b;" title="Flame Red"></button>
+          <button type="button" class="color-swatch" data-color="#2ed573" style="background:#2ed573;" title="Mint Green"></button>
+          <button type="button" class="color-swatch" data-color="#ffa502" style="background:#ffa502;" title="Sunset Orange"></button>
+        </div>
+      </div>
+
+      <button type="button" id="btn-apply-modal-color" class="btn-action btn-primary-action" style="width:100%;">
+        ✓ Apply & Save Color
+      </button>
+    </div>
+  </div>
+
+  <!-- Link Add/Edit Modal -->
+  <div id="link-modal" class="modal-overlay">
+    <div class="modal-content" style="text-align: left;">
+      <button id="link-modal-close" class="modal-close">&times;</button>
+      
+      <h3 id="modal-title" style="font-family:'Outfit',sans-serif; color:#fff; font-size:1.2rem; margin-bottom:14px;">
+        Add New Link
+      </h3>
+
+      <form id="link-modal-form">
+        <input type="hidden" id="modal-link-id">
+
+        <div class="form-group">
+          <label class="form-label">Link Type / Platform</label>
+          <select id="modal-link-type" class="form-select">
+            <option value="whatsapp">💬 WhatsApp (Direct Message)</option>
+            <option value="instagram">📸 Instagram</option>
+            <option value="facebook">📘 Facebook</option>
+            <option value="tiktok">🎵 TikTok</option>
+            <option value="telegram">✈️ Telegram</option>
+            <option value="linkedin">💼 LinkedIn</option>
+            <option value="website">🌐 Website</option>
+            <option value="phone">📞 Phone Call</option>
+            <option value="email">✉️ Email</option>
+            <option value="custom">🔗 Custom Link</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Button Title</label>
+          <input type="text" id="modal-link-title" class="form-input" placeholder="e.g. WhatsApp Direct, Instagram..." required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Subtitle / Short Caption</label>
+          <input type="text" id="modal-link-subtitle" class="form-input" placeholder="e.g. Instant chat, Follow me...">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">SVG Icon</label>
+          <select id="modal-link-icon" class="form-select">
+            <option value="whatsapp">WhatsApp</option>
+            <option value="instagram">Instagram</option>
+            <option value="facebook">Facebook</option>
+            <option value="tiktok">TikTok</option>
+            <option value="telegram">Telegram</option>
+            <option value="linkedin">LinkedIn</option>
+            <option value="website">Website / Globe</option>
+            <option value="phone">Phone</option>
+            <option value="email">Email</option>
+            <option value="custom">Chain / Link</option>
+          </select>
+        </div>
+
+        <!-- WhatsApp Specific Helper Fields -->
+        <div id="wa-fields-group" style="display:none; background:rgba(37, 211, 102, 0.08); border:1px solid rgba(37, 211, 102, 0.25); border-radius:var(--radius-sm); padding:12px; margin-bottom:14px;">
+          <div style="font-weight:700; color:#25d366; font-size:0.85rem; margin-bottom:8px;">💬 WhatsApp Settings</div>
+          
+          <div class="form-group">
+            <label class="form-label">WhatsApp Number (with country code)</label>
+            <input type="text" id="wa-phone" class="form-input" placeholder="+33600000000">
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Pre-filled Message on click (Optional)</label>
+            <textarea id="wa-message" class="form-textarea" placeholder="Hi Tom, I just scanned your NFC business card!"></textarea>
+          </div>
+        </div>
+
+        <!-- Smart Helper Platform Fields (Instagram, Facebook, TikTok, LinkedIn, Telegram, etc.) -->
+        <div id="platform-helper-group" style="display:none; background:rgba(255, 255, 255, 0.03); border:1px solid var(--border-glass); border-radius:var(--radius-sm); padding:12px; margin-bottom:14px;">
+          <div id="platform-helper-title" style="font-weight:700; color:var(--accent-cyan); font-size:0.85rem; margin-bottom:8px;">
+            📸 Instagram Handle
+          </div>
+          
+          <div class="form-group" style="margin-bottom:0;">
+            <label id="platform-input-label" class="form-label">Profile / Username</label>
+            <div style="display:flex; align-items:center;">
+              <span id="platform-input-prefix" style="background:rgba(15, 23, 42, 0.95); border:1px solid var(--border-glass); border-right:none; border-radius:var(--radius-sm) 0 0 var(--radius-sm); padding:12px 10px; font-size:0.85rem; color:var(--accent-cyan); white-space:nowrap; font-weight:600;">
+                instagram.com/
+              </span>
+              <input type="text" id="modal-platform-value" class="form-input" placeholder="tomsaban" style="border-top-left-radius:0; border-bottom-left-radius:0;">
+            </div>
+          </div>
+        </div>
+
+        <!-- Direct Destination URL Input (For Custom & Websites) -->
+        <div id="url-fields-group" class="form-group">
+          <label class="form-label">Full Destination URL</label>
+          <input type="text" id="modal-link-url" class="form-input" placeholder="https://tomsaban.com">
+        </div>
+
+        <button type="submit" class="btn-action btn-primary-action" style="width:100%; margin-top:6px;">
+          💾 Save Link
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="/js/admin.js?v=3.1"></script>
+</body>
+</html>
